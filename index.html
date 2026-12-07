@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="根据课堂知识点整理的人工智能学习笔记：AI 基础、大模型原理、DeepSeek API、AI 小项目与 Skills。"
+    />
+    <title>人工智能应用学习笔记</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true">
+      <span id="reading-progress-bar"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>
+          <strong>人工智能应用笔记</strong>
+          <small>课堂知识 · 官方资料</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button search-trigger" type="button" aria-label="搜索笔记">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"></path>
+          </svg>
+        </button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="打开目录">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">
+          <span>学习目录</span>
+          <span id="global-progress">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="global-progress-bar"></span>
+        </div>
+        <nav class="toc" aria-label="学习目录">
+          <a href="#overview" class="active"><span>00</span>课程导览</a>
+          <a href="#what-is-ai"><span>01</span>人工智能是什么</a>
+          <a href="#llm"><span>02</span>大模型基本原理</a>
+          <a href="#deepseek-api"><span>03</span>DeepSeek API</a>
+          <a href="#mini-project"><span>04</span>AI 小项目</a>
+          <a href="#skills"><span>05</span>Skills</a>
+          <a href="#resources"><span>＋</span>延伸学习资源</a>
+        </nav>
+        <div class="sidebar-note">
+          <strong>内容原则</strong>
+          <p>本页只围绕课堂列出的 5 个主题整理。以后新增知识点前，会先征求你的意见。</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero doc-section" id="overview" data-title="课程导览">
+          <div class="eyebrow"><span></span>AI APPLICATION LEARNING NOTES</div>
+          <h1>从“AI 是什么”，<br /><em>走到做出第一个作品。</em></h1>
+          <p class="hero-copy">
+            这份笔记以课堂列出的 5 个知识点为目录，用通俗解释、结构图和官方资料把概念连起来。
+            学完后，你应该能说明大模型怎样工作，并用 DeepSeek API 完成一个小项目。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#what-is-ai">开始学习 <span>→</span></a>
+            <a class="secondary-button" href="#resources">查看学习资源</a>
+          </div>
+          <div class="stats">
+            <div><strong>5</strong><span>课堂主题</span></div>
+            <div><strong>4</strong><span>项目灵感</span></div>
+            <div><strong>10+</strong><span>官方与学习链接</span></div>
+            <div><strong>1</strong><span>课程网页</span></div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center">AI</div>
+            <span class="orbit-chip chip-one">LLM</span>
+            <span class="orbit-chip chip-two">API</span>
+            <span class="orbit-chip chip-three">Project</span>
+            <span class="orbit-chip chip-four">Skills</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="what-is-ai" data-title="人工智能是什么" data-track="true">
+          <div class="section-kicker">01 / WHAT IS AI</div>
+          <h2>人工智能是什么？</h2>
+          <p class="section-intro">
+            人工智能（Artificial Intelligence，AI）是让计算机完成通常需要人类智能的任务的一类技术。
+            它不是某一个软件，而是一整套方法与系统。
+          </p>
+
+          <div class="definition-box">
+            <span>一句话理解</span>
+            <p>
+              AI 让机器从输入中找到规律，并据此完成识别、判断、预测或生成。现代 AI 的很多能力来自机器学习，
+              也就是让计算机从大量示例中学习规律，而不是把每条规则都手写出来。
+            </p>
+          </div>
+
+          <h3>AI、机器学习和大模型是什么关系？</h3>
+          <div class="concept-stack">
+            <div class="concept-layer layer-ai">
+              <strong>人工智能 AI</strong>
+              <span>让机器表现出智能行为的广泛领域</span>
+              <div class="concept-layer layer-ml">
+                <strong>机器学习 ML</strong>
+                <span>从数据中学习规律，而不是逐条编程</span>
+                <div class="concept-layer layer-gen">
+                  <strong>生成式 AI</strong>
+                  <span>生成文字、图片、音频、代码等新内容</span>
+                  <div class="concept-layer layer-llm">
+                    <strong>大语言模型 LLM</strong>
+                    <span>处理与生成自然语言的大型模型</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figure-caption">从外到内：后者通常是前者的一种具体实现。大模型属于生成式 AI，而生成式 AI 又是 AI 的一个分支。</p>
+
+          <h3>AI 常见能做什么？</h3>
+          <div class="card-grid compact">
+            <article class="info-card">
+              <span class="card-icon">看</span>
+              <h3>感知</h3>
+              <p>识别人脸、物体、语音、文字和图片中的内容。</p>
+            </article>
+            <article class="info-card">
+              <span class="card-icon">想</span>
+              <h3>理解与推理</h3>
+              <p>理解一段话，发现关联，再给出判断或建议。</p>
+            </article>
+            <article class="info-card">
+              <span class="card-icon">学</span>
+              <h3>学习</h3>
+              <p>从数据和反馈中调整规律，让结果在类似任务上更好。</p>
+            </article>
+            <article class="info-card">
+              <span class="card-icon">写</span>
+              <h3>生成</h3>
+              <p>写文章、回答问题、画图、做表格或生成程序代码。</p>
+            </article>
+          </div>
+
+          <div class="callout warning">
+            <strong>AI 并不等于“什么都知道”</strong>
+            <p>AI 的输出可能不准确，也可能受训练数据、上下文和提问方式影响。涉及事实、健康、法律或资金的决定，需要查证或人工确认。</p>
+          </div>
+
+          <h3>用生活例子建立直觉</h3>
+          <table>
+            <thead>
+              <tr><th>场景</th><th>AI 在做什么</th><th>还需要人做什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>拍照识物</td><td>从图像中识别物体类别</td><td>确认复杂或模糊场景</td></tr>
+              <tr><td>语音助手</td><td>把声音转成文字并理解意图</td><td>决定是否执行重要操作</td></tr>
+              <tr><td>聊天机器人</td><td>根据上下文生成回答</td><td>核实事实与判断是否可信</td></tr>
+              <tr><td>推荐系统</td><td>根据行为预测你可能喜欢什么</td><td>保持选择自由、避免信息茧房</td></tr>
+            </tbody>
+          </table>
+
+          <details class="mini-quiz">
+            <summary>自测：以下哪些属于生成式 AI？</summary>
+            <p>让模型写一封邮件、把一段话改写成摘要、根据描述生成图片，通常都属于生成式 AI。只对输入做固定阈值判断的简单规则程序不算。</p>
+          </details>
+
+          <div class="source-links">
+            <strong>继续阅读</strong>
+            <a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Elements of AI · 赫尔辛基大学基础课程 ↗</a>
+            <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Google 机器学习速成课程 ↗</a>
+          </div>
+
+          <div class="completion-row">
+            <span>检查点：能说清 AI、机器学习、生成式 AI 与大模型的关系。</span>
+            <button class="complete-button" data-section="what-is-ai" type="button">标记完成</button>
+          </div>
+        </section>
+
+        <section class="doc-section" id="llm" data-title="大模型基本原理" data-track="true">
+          <div class="section-kicker">02 / LARGE LANGUAGE MODEL</div>
+          <h2>大模型的基本原理</h2>
+          <p class="section-intro">
+            大语言模型（LLM）会根据当前上下文，预测下一个最可能出现的 Token，再把新 Token 接回上下文继续预测。
+            多次重复后，就形成了我们看到的一段回答。
+          </p>
+
+          <div class="callout">
+            <strong>一个容易理解的类比</strong>
+            <p>可以把大模型想成“读过大量文本的超级接龙器”：它不直接查询一本固定答案册，而是在已有上下文中计算接下来怎么接最合理。</p>
+          </div>
+
+          <h3>一次回答是怎样生成的？</h3>
+          <div class="pipeline">
+            <div><span>1</span><strong>输入</strong><small>问题 + 历史对话</small></div>
+            <i>→</i>
+            <div><span>2</span><strong>切分</strong><small>把文本变成 Token</small></div>
+            <i>→</i>
+            <div><span>3</span><strong>计算</strong><small>理解上下文关系</small></div>
+            <i>→</i>
+            <div><span>4</span><strong>预测</strong><small>计算下一个 Token</small></div>
+            <i>→</i>
+            <div><span>5</span><strong>重复</strong><small>直到回答结束</small></div>
+          </div>
+
+          <h3>四个必须理解的概念</h3>
+          <div class="metric-grid">
+            <div><strong>Token</strong><span>模型处理文本的基本单位，可能是字、词的一部分或标点。</span></div>
+            <div><strong>Context</strong><span>本次回答能看到的系统提示、对话和资料。</span></div>
+            <div><strong>Probability</strong><span>模型为下一个 Token 计算概率，再从中选择。</span></div>
+            <div><strong>Parameters</strong><span>调节回答随机性、长度等行为的配置。</span></div>
+          </div>
+
+          <h3>它为什么“看起来懂”，却可能出错？</h3>
+          <div class="compare">
+            <div>
+              <h3>擅长的部分</h3>
+              <p>总结、改写、分类、翻译、生成初稿，以及根据清晰上下文组合语言和知识。</p>
+            </div>
+            <div>
+              <h3>需要注意的部分</h3>
+              <p>可能生成看似合理但不真实的内容，也就是“幻觉”；还可能遗漏限制、算错复杂数字或误解上下文。</p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>因素</th><th>影响</th><th>使用建议</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>上下文窗口</td><td>决定一次能处理多少内容</td><td>资料太长时先筛选、切分或总结</td></tr>
+              <tr><td>temperature</td><td>较高更发散，较低更稳定</td><td>事实整理用低值，创意发散可用高值</td></tr>
+              <tr><td>提示词</td><td>决定任务、限制与输出格式</td><td>把目标和验收标准写清楚</td></tr>
+              <tr><td>训练数据</td><td>影响模型知识与偏见</td><td>专业问题查权威来源并核实</td></tr>
+            </tbody>
+          </table>
+
+          <details class="mini-quiz">
+            <summary>自测：为什么同一个问题两次回答可能不同？</summary>
+            <p>因为模型计算的是概率，生成时可能从多个合理候选中选择。若不希望差异太大，可以降低温度，并明确输出结构与限制。</p>
+          </details>
+
+          <div class="source-links">
+            <strong>继续阅读</strong>
+            <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">The Illustrated Transformer · 图解 Transformer ↗</a>
+            <a href="https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call" target="_blank" rel="noopener noreferrer">DeepSeek 首次调用 API ↗</a>
+            <a href="https://platform.openai.com/docs/guides/text" target="_blank" rel="noopener noreferrer">OpenAI Text generation 官方文档 ↗</a>
+          </div>
+
+          <div class="completion-row">
+            <span>检查点：能用自己的话解释“预测下一个 Token”和幻觉产生的原因。</span>
+            <button class="complete-button" data-section="llm" type="button">标记完成</button>
+          </div>
+        </section>
+
+        <section class="doc-section" id="deepseek-api" data-title="DeepSeek API" data-track="true">
+          <div class="section-kicker">03 / DEEPSEEK API</div>
+          <h2>把 DeepSeek API 接入 ChatGPT</h2>
+          <p class="section-intro">
+            课堂上常见说法是“把 DeepSeek 部署到 ChatGPT”。更准确的理解是：
+            让 ChatGPT 的 GPT Action 调用 DeepSeek 服务，或者自己做一个使用 DeepSeek API 的聊天应用。
+          </p>
+
+          <div class="callout warning">
+            <strong>先分清两件事</strong>
+            <p>
+              ChatGPT 是 OpenAI 的产品，普通用户不能把它的底层模型直接替换成 DeepSeek。
+              GPT Action 只是让 ChatGPT 多一个调用外部 API 的能力。如果你希望界面里的回答由 DeepSeek 生成，更直接的方法是编写一个自己的聊天页面并调用 DeepSeek API。
+            </p>
+          </div>
+
+          <h3>两种可行路线</h3>
+          <div class="route-grid">
+            <article>
+              <span>路线 A · 在 ChatGPT 中使用 Action</span>
+              <h3>ChatGPT → 你的服务 → DeepSeek</h3>
+              <p>为自定义 GPT 配置 OpenAPI Action。Action 把问题发到你的服务，服务再安全地调用 DeepSeek，并把结果返回给 ChatGPT。</p>
+              <small>适合：想复用 ChatGPT 的界面和自定义 GPT 能力。</small>
+            </article>
+            <article>
+              <span>路线 B · 自己做聊天应用</span>
+              <h3>网页 → DeepSeek API</h3>
+              <p>使用网页表单收集问题，由服务端调用 DeepSeek，再显示回答。DeepSeek 官方文档提供了与 OpenAI SDK 兼容的调用方式。</p>
+              <small>适合：想完全控制模型、界面、成本和用户体验。</small>
+            </article>
+          </div>
+
+          <h3>推荐架构</h3>
+          <div class="tool-flow">
+            <div><strong>用户提问</strong><small>ChatGPT / 你的网页</small></div>
+            <span>→</span>
+            <div><strong>Action 或后端</strong><small>接收并校验请求</small></div>
+            <span>→</span>
+            <div><strong>DeepSeek API</strong><small>生成模型回答</small></div>
+            <span>→</span>
+            <div><strong>返回结果</strong><small>展示并记录错误</small></div>
+          </div>
+
+          <h3>最小可用步骤</h3>
+          <div class="steps">
+            <div><span>01</span><p><strong>申请 API Key</strong><br />在 DeepSeek 开放平台创建并妥善保存。</p></div>
+            <div><span>02</span><p><strong>放到服务端</strong><br />用环境变量保存，不写进网页或公开仓库。</p></div>
+            <div><span>03</span><p><strong>封装接口</strong><br />给 ChatGPT Action 提供 HTTPS 接口和 OpenAPI 描述。</p></div>
+            <div><span>04</span><p><strong>测试与限制</strong><br />检查超时、错误、调用频率、费用和内容边界。</p></div>
+          </div>
+
+          <h3>DeepSeek API 调用示例</h3>
+          <div class="code-block">
+            <div class="code-heading"><span>Python · 服务端调用，模型名以官方文档为准</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["DEEPSEEK_API_KEY"],
+    base_url="https://api.deepseek.com",
+)
+
+response = client.chat.completions.create(
+    model="deepseek-flash",
+    messages=[
+        {"role": "system", "content": "你是一名简洁、准确的中文助教。"},
+        {"role": "user", "content": "用三句话解释大模型为什么会幻觉。"},
+    ],
+    stream=False,
+)
+
+print(response.choices[0].message.content)</code></pre>
+          </div>
+          <p class="figure-caption">
+            DeepSeek 官方文档说明其 API 兼容 OpenAI/Anthropic 格式。软件包版本、模型名称和可用参数可能更新，编写项目时请再次查看官方文档。
+          </p>
+
+          <h3>在 ChatGPT 中配置 Action 时，需要准备什么？</h3>
+          <ul class="check-list">
+            <li>一个可公开访问的 HTTPS 后端地址。</li>
+            <li>描述接口路径、输入和输出的 OpenAPI 文档。</li>
+            <li>合适的认证方式；生产环境不要直接暴露长期 API Key。</li>
+            <li>请求时长、频率和费用的限制。</li>
+            <li>对模型输出进行解析、校验和错误提示。</li>
+          </ul>
+
+          <details class="mini-quiz">
+            <summary>自测：把 DeepSeek API 配到 GPT Action 后，ChatGPT 的底层模型变成 DeepSeek 了吗？</summary>
+            <p>没有。ChatGPT 仍然由原模型处理对话，只是在需要时调用你配置的外部接口。若要让 DeepSeek 直接生成全部回答，应使用自己的客户端或支持自定义模型的服务。</p>
+          </details>
+
+          <div class="source-links">
+            <strong>官方文档</strong>
+            <a href="https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call" target="_blank" rel="noopener noreferrer">DeepSeek · 首次调用 API ↗</a>
+            <a href="https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/" target="_blank" rel="noopener noreferrer">DeepSeek · Chat Completions API ↗</a>
+            <a href="https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts" target="_blank" rel="noopener noreferrer">OpenAI · 在 GPT 中配置 Actions ↗</a>
+            <a href="https://developers.openai.com/api/docs/actions/introduction" target="_blank" rel="noopener noreferrer">OpenAI · GPT Actions 介绍 ↗</a>
+          </div>
+
+          <div class="completion-row">
+            <span>检查点：能区分 Action 调用外部 API 与替换底层模型，并知道 Key 必须放在服务端。</span>
+            <button class="complete-button" data-section="deepseek-api" type="button">标记完成</button>
+          </div>
+        </section>
+
+        <section class="doc-section" id="mini-project" data-title="AI 小项目" data-track="true">
+          <div class="section-kicker">04 / MINI PROJECTS</div>
+          <h2>用 AI 工具做一个真正的小项目</h2>
+          <p class="section-intro">
+            小项目不需要功能很多。选择一个明确、真实、能够当场演示的问题，先完成“输入 → AI 处理 → 输出”的最小闭环，
+            再根据测试结果逐步改进。
+          </p>
+
+          <div class="formula">
+            <span>明确问题</span><b>+</b><span>准备样例</span><b>+</b><span>调用模型</span><b>+</b><span>检查结果</span><b>+</b><span>做成页面</span>
+          </div>
+
+          <h3>从这 4 个项目里选一个</h3>
+          <div class="project-grid">
+            <article>
+              <span class="project-level">入门 · 1—2 小时</span>
+              <h3>智能笔记整理器</h3>
+              <p>把课堂速记整理成“概念、例子、易错点、待复习问题”四部分。</p>
+              <dl>
+                <div><dt>练习能力</dt><dd>提示词、结构化输出</dd></div>
+                <div><dt>输入 / 输出</dt><dd>一段文字 → 学习卡片</dd></div>
+              </dl>
+            </article>
+            <article>
+              <span class="project-level">入门 · 2—4 小时</span>
+              <h3>AI 翻译与润色助手</h3>
+              <p>支持“正式、简洁、口语”三种风格，并保留原文中的事实和专有名词。</p>
+              <dl>
+                <div><dt>练习能力</dt><dd>约束、示例、版本对比</dd></div>
+                <div><dt>输入 / 输出</dt><dd>文本 + 风格 → 改写结果</dd></div>
+              </dl>
+            </article>
+            <article>
+              <span class="project-level">进阶 · 半天</span>
+              <h3>课程知识问答页</h3>
+              <p>用 DeepSeek API 回答课程问题，回答后附上引用页码或资料来源。</p>
+              <dl>
+                <div><dt>练习能力</dt><dd>API、上下文、引用</dd></div>
+                <div><dt>输入 / 输出</dt><dd>问题 + 课程资料 → 有依据的回答</dd></div>
+              </dl>
+            </article>
+            <article>
+              <span class="project-level">进阶 · 1 天</span>
+              <h3>学习计划生成器</h3>
+              <p>输入目标、可用时间和当前水平，输出一周计划与每日检查点。</p>
+              <dl>
+                <div><dt>练习能力</dt><dd>表单、参数、JSON</dd></div>
+                <div><dt>输入 / 输出</dt><dd>学习需求 → 可执行计划</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <h3>推荐制作流程</h3>
+          <div class="timeline">
+            <article>
+              <span class="week">01</span>
+              <div><h3>写一句需求</h3><p>例如：“把课堂笔记整理成四栏学习卡片，资料不足时明确说明。”</p></div>
+              <span class="deliverable">输出：任务定义</span>
+            </article>
+            <article>
+              <span class="week">02</span>
+              <div><h3>准备 5 条样例</h3><p>覆盖正常、简短、复杂、含糊和无关输入，避免只测试一个理想例子。</p></div>
+              <span class="deliverable">输出：小测试集</span>
+            </article>
+            <article>
+              <span class="week">03</span>
+              <div><h3>先做无代码原型</h3><p>在 ChatGPT 或 DeepSeek 对话里验证任务和提示词是否可行。</p></div>
+              <span class="deliverable">输出：提示模板</span>
+            </article>
+            <article>
+              <span class="week">04</span>
+              <div><h3>再接入 API</h3><p>把模板放进程序，增加输入校验、超时、错误提示和密钥管理。</p></div>
+              <span class="deliverable">输出：可运行原型</span>
+            </article>
+            <article>
+              <span class="week">05</span>
+              <div><h3>比较与修正</h3><p>逐条检查结果；记录失败样本，每次只改一个提示词、参数或数据问题。</p></div>
+              <span class="deliverable">输出：改进记录</span>
+            </article>
+            <article>
+              <span class="week">06</span>
+              <div><h3>做成可展示页面</h3><p>只保留完成核心任务所需元素，并附上使用说明、已知限制和示例。</p></div>
+              <span class="deliverable">输出：项目主页</span>
+            </article>
+          </div>
+
+          <div class="callout">
+            <strong>项目验收不要只看“演示成功”</strong>
+            <p>至少检查 10 次：正常输入是否可靠、模糊输入如何处理、无关输入会不会乱答、错误时有没有清楚提示、调用成本是否可接受。</p>
+          </div>
+
+          <div class="source-links">
+            <strong>项目参考</strong>
+            <a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noopener noreferrer">DeepSeek API 中文文档 ↗</a>
+            <a href="https://developers.openai.com/cookbook/" target="_blank" rel="noopener noreferrer">OpenAI Cookbook · 应用示例 ↗</a>
+            <a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Hugging Face Learn · AI 实践课程 ↗</a>
+          </div>
+
+          <div class="completion-row">
+            <span>检查点：能把项目缩成最小闭环，并用多条输入验证，而不是只演示一次。</span>
+            <button class="complete-button" data-section="mini-project" type="button">标记完成</button>
+          </div>
+        </section>
+
+        <section class="doc-section" id="skills" data-title="Skills" data-track="true">
+          <div class="section-kicker">05 / SKILLS</div>
+          <h2>Skills 是什么，怎么用？</h2>
+          <p class="section-intro">
+            Skill 可以理解为给 AI 智能体准备的一份“可重复使用的工作手册”。它把完成某类任务所需的步骤、规则、
+            示例、脚本和参考资料打包起来，任务匹配时再加载。
+          </p>
+
+          <div class="definition-box">
+            <span>本页采用的定义</span>
+            <p>
+              这里以 Codex / 智能体 Skills 为主线：一个技能通常是一个目录，其中必须包含
+              <code>SKILL.md</code>，还可以附带 <code>scripts/</code>、<code>references/</code> 和
+              <code>assets/</code>。不同产品的 Skill 功能可能相似，但具体入口和能力应查看对应产品文档。
+            </p>
+          </div>
+
+          <h3>Skill 和普通提示词有什么区别？</h3>
+          <div class="compare">
+            <div>
+              <h3>一次性提示词</h3>
+              <p>在聊天中输入，主要用于当前任务。方便灵活，但下次换会话时需要重新解释要求。</p>
+            </div>
+            <div>
+              <h3>可复用 Skill</h3>
+              <p>把稳定流程写成文件，可以包含较长的规则、脚本与资料。适合重复执行、步骤固定的工作。</p>
+            </div>
+          </div>
+
+          <h3>一个 Skill 的最小结构</h3>
+          <div class="code-block">
+            <div class="code-heading"><span>目录结构</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>note-builder/
+├── SKILL.md          # 必需：名称、说明和执行步骤
+├── references/       # 可选：需要时再读取的参考资料
+├── scripts/          # 可选：可以重复运行的脚本
+└── assets/           # 可选：模板、图片等静态资源</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-heading"><span>示例：严格遵循“先询问再写入”的笔记 Skill</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>---
+name: note-builder
+description: 整理人工智能课程笔记；任何新增知识点都必须先征得用户确认。
+---
+
+# 工作流程
+
+1. 阅读用户提供的课堂内容。
+2. 只围绕已有知识点提出补充建议。
+3. 在写入网页前，列出拟新增内容并询问用户。
+4. 用户明确同意后，才修改文件。
+5. 不自行加入无关主题。
+
+# 禁止事项
+
+- 不把建议当成已经批准的修改。
+- 不删除用户已有的笔记，除非用户明确要求。
+- 不在未确认时部署到 GitHub。</code></pre>
+          </div>
+
+          <h3>怎么创建和使用？</h3>
+          <div class="steps">
+            <div><span>01</span><p><strong>确定重复任务</strong><br />选择步骤清楚、会重复出现的任务。</p></div>
+            <div><span>02</span><p><strong>创建目录</strong><br />目录中放入必需的 <code>SKILL.md</code>。</p></div>
+            <div><span>03</span><p><strong>写触发说明</strong><br />用 name 和 description 说明“做什么、何时使用”。</p></div>
+            <div><span>04</span><p><strong>测试与迭代</strong><br />用多个真实请求检查何时触发、执行是否正确。</p></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>放置位置</th><th>适合场景</th><th>示例</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>个人技能目录</td><td>自己多个项目都会使用</td><td><code>$CODEX_HOME/skills/note-builder/</code></td></tr>
+              <tr><td>项目技能目录</td><td>只服务当前仓库的固定流程</td><td><code>.agents/skills/note-builder/</code></td></tr>
+            </tbody>
+          </table>
+
+          <h3>写好 Skill 的 4 个要点</h3>
+          <ul class="check-list">
+            <li><strong>描述要具体：</strong>让智能体知道技能适用于哪些任务，以及不应触发的情况。</li>
+            <li><strong>步骤要可执行：</strong>写清读取什么、执行什么、输出什么、失败时怎么办。</li>
+            <li><strong>资料按需加载：</strong>把详细参考资料放进 <code>references/</code>，避免一开始塞满上下文。</li>
+            <li><strong>安全边界明确：</strong>涉及发送、删除、付款或公开内容时，要求人工确认。</li>
+          </ul>
+
+          <div class="callout warning">
+            <strong>安装别人的 Skill 前先检查</strong>
+            <p>查看 <code>SKILL.md</code>、脚本和依赖是否可信。不要运行来源不明的命令，也不要给不必要的文件、密钥或网络权限。</p>
+          </div>
+
+          <details class="mini-quiz">
+            <summary>自测：每次都要重新解释的长流程，适合做成 Skill 吗？</summary>
+            <p>适合。只要流程相对稳定、会反复出现，并且能把步骤与边界写清楚，就值得做成 Skill；变化很大的临时任务直接用提示词更灵活。</p>
+          </details>
+
+          <div class="source-links">
+            <strong>官方资料</strong>
+            <a href="https://developers.openai.com/plugins/build/skills" target="_blank" rel="noopener noreferrer">OpenAI · Build skills ↗</a>
+            <a href="https://developers.openai.com/cookbook/examples/skills_in_api" target="_blank" rel="noopener noreferrer">OpenAI Cookbook · Skills in API ↗</a>
+            <a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener noreferrer">OpenAI · Testing Agent Skills with Evals ↗</a>
+          </div>
+
+          <div class="completion-row">
+            <span>检查点：能说明 Skill 的目录结构，并为重复任务写出第一步工作流程。</span>
+            <button class="complete-button" data-section="skills" type="button">标记完成</button>
+          </div>
+        </section>
+
+        <section class="doc-section resources-section" id="resources" data-title="延伸学习资源">
+          <div class="section-kicker">＋ / LEARNING RESOURCES</div>
+          <h2>延伸学习资源</h2>
+          <p class="section-intro">
+            下面只选与这 5 个课堂主题直接相关的资料。优先阅读官方文档；第三方教程适合帮助理解，但具体参数与产品入口可能变化。
+          </p>
+          <div class="resource-grid">
+            <a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">
+              <span>AI 基础</span>
+              <h3>Elements of AI</h3>
+              <p>赫尔辛基大学推出的入门课程，适合补充人工智能基础概念。</p>
+            </a>
+            <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">
+              <span>机器学习</span>
+              <h3>Google ML Crash Course</h3>
+              <p>用简短课程和练习理解机器学习的基本流程。</p>
+            </a>
+            <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">
+              <span>大模型原理</span>
+              <h3>The Illustrated Transformer</h3>
+              <p>通过图例理解 Transformer 的输入、注意力和输出过程。</p>
+            </a>
+            <a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noopener noreferrer">
+              <span>DeepSeek API</span>
+              <h3>DeepSeek 中文文档</h3>
+              <p>查看 API Key、模型名称、对话接口和平台最新说明。</p>
+            </a>
+            <a href="https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts" target="_blank" rel="noopener noreferrer">
+              <span>ChatGPT 接入</span>
+              <h3>Configuring Actions in GPTs</h3>
+              <p>了解 GPT Actions 如何连接外部 API 以及认证方式。</p>
+            </a>
+            <a href="https://developers.openai.com/api/docs/actions/introduction" target="_blank" rel="noopener noreferrer">
+              <span>GPT Actions</span>
+              <h3>Actions Introduction</h3>
+              <p>理解 Action 如何把自然语言请求转换为外部 API 调用。</p>
+            </a>
+            <a href="https://developers.openai.com/cookbook/" target="_blank" rel="noopener noreferrer">
+              <span>小项目</span>
+              <h3>OpenAI Cookbook</h3>
+              <p>寻找可以直接运行和改造的 AI 应用示例。</p>
+            </a>
+            <a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">
+              <span>动手实践</span>
+              <h3>Hugging Face Learn</h3>
+              <p>从模型使用到智能体实践的开放学习资源。</p>
+            </a>
+            <a href="https://developers.openai.com/plugins/build/skills" target="_blank" rel="noopener noreferrer">
+              <span>Skills</span>
+              <h3>Build skills</h3>
+              <p>了解 Skill 的目录结构、SKILL.md 与参考资料的写法。</p>
+            </a>
+            <a href="https://developers.openai.com/cookbook/examples/skills_in_api" target="_blank" rel="noopener noreferrer">
+              <span>Skills</span>
+              <h3>Skills in OpenAI API</h3>
+              <p>从 API 实践角度了解技能包是如何组织的。</p>
+            </a>
+            <a href="https://skillhub.cn/" target="_blank" rel="noopener noreferrer">
+              <span>Skills 社区</span>
+              <h3>SkillHub</h3>
+              <p>浏览、发现和安装面向中文用户的 AI Skills。</p>
+            </a>
+            <a href="https://skillsmp.com/" target="_blank" rel="noopener noreferrer">
+              <span>Skills 市场</span>
+              <h3>SkillsMP</h3>
+              <p>按关键词、分类或职业搜索开放的 Agent Skills。</p>
+            </a>
+          </div>
+          <div class="callout">
+            <strong>如何使用这些链接</strong>
+            <p>建议先看官方文档的“快速开始”，跑通一个最小示例；遇到难以理解的术语，再回到本站对应章节或基础课程补充背景。</p>
+          </div>
+        </section>
+
+        <footer>
+          <div>
+            <span class="brand-mark small">AI</span>
+            <p>人工智能应用学习笔记<br /><small>围绕课堂 5 个知识点整理 · 内容经你确认后再发布</small></p>
+          </div>
+          <a href="#overview">回到顶部 ↑</a>
+        </footer>
+      </main>
+    </div>
+
+    <div class="search-modal" id="search-modal" aria-hidden="true">
+      <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索笔记">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="search-input" type="search" placeholder="搜索概念、章节或关键词…" autocomplete="off" />
+          <button id="search-close" type="button">ESC</button>
+        </div>
+        <div class="search-results" id="search-results">
+          <p class="search-hint">试试搜索：大模型、DeepSeek、项目、Skills。</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
